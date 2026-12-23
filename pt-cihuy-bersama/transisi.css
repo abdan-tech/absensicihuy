@@ -1,0 +1,44 @@
+@keyframes transisiMasuk {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body {
+  animation: transisiMasuk 300ms ease;
+}
+
+.transisi-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: #0f766e;
+  z-index: 3000;
+  opacity: 0;
+  pointer-events: none;
+  transition: width 180ms ease, opacity 180ms ease;
+}
+
+.transisi-bar.berjalan {
+  opacity: 1;
+  width: 62%;
+}
+
+.transisi-bar.selesai {
+  width: 100%;
+  opacity: 0;
+  transition: width 240ms ease, opacity 240ms ease 100ms;
+}
+
+body.sedang-keluar {
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none !important; }
+  body.sedang-keluar { opacity: 1; transition: none; }
+  .transisi-bar { display: none; }
+}
